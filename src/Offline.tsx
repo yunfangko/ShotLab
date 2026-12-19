@@ -16,7 +16,7 @@ if (import.meta.env.PROD) {
   if (!('serviceWorker' in navigator)) notify('此環境不支援離線模式，請使用 HTTPS 或 localhost。')
   else
     navigator.serviceWorker
-      .register('/sw.js')
+      .register(import.meta.env.BASE_URL + 'sw.js')
       .then((reg) => {
         const check = () => {
           const worker = reg.installing

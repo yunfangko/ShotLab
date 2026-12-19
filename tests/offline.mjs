@@ -2,7 +2,8 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-const server = await preview({ preview: { host: '127.0.0.1', port: 5196 }, logLevel: 'error' })
+const base = process.argv.includes('--subpath') ? '/ShotLab/' : '/'
+const server = await preview({ base, preview: { host: '127.0.0.1', port: 5196 }, logLevel: 'error' })
 let browser
 try {
   const origin = server.resolvedUrls.local[0]
@@ -30,7 +31,7 @@ try {
   await page.locator('.hero img').evaluate((img) => img.decode())
   const before = await page.evaluate(async () => {
     const keys = await caches.keys()
-    return (await (await caches.open(keys.find((k) => k.startsWith('shotlab-app-')))).keys()).map(
+    return (await (await caches.open(keys.find((k) => k.startsWith('shotlab-')))).keys()).map(
       (r) => r.url,
     )
   })
@@ -59,7 +60,7 @@ try {
   assert.equal(await page.locator('.dots button').count(), 0)
   const after = await page.evaluate(async () => {
     const keys = await caches.keys()
-    return (await (await caches.open(keys.find((k) => k.startsWith('shotlab-app-')))).keys()).map(
+    return (await (await caches.open(keys.find((k) => k.startsWith('shotlab-')))).keys()).map(
       (r) => r.url,
     )
   })

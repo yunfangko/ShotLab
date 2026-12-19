@@ -36,10 +36,11 @@ export async function analyze(
   const pixels = preview.getContext('2d', { willReadFrequently: true })!
   try {
     progress('載入本機模型', 0)
-    const wasm = await FilesetResolver.forVisionTasks('/wasm')
+    const base = import.meta.env.BASE_URL
+    const wasm = await FilesetResolver.forVisionTasks(base + 'wasm')
     signal.throwIfAborted()
     task = await PoseLandmarker.createFromOptions(wasm, {
-      baseOptions: { modelAssetPath: '/models/' + config.model + '.task', delegate: 'CPU' },
+      baseOptions: { modelAssetPath: base + 'models/' + config.model + '.task', delegate: 'CPU' },
       runningMode: 'VIDEO',
       numPoses: 1,
     })
@@ -48,7 +49,7 @@ export async function analyze(
       progress('載入球體偵測模型', 0)
       try {
         detector = await ObjectDetector.createFromOptions(wasm, {
-          baseOptions: { modelAssetPath: '/models/efficientdet_lite0_int8.tflite', delegate: 'CPU' },
+          baseOptions: { modelAssetPath: base + 'models/efficientdet_lite0_int8.tflite', delegate: 'CPU' },
           runningMode: 'VIDEO',
           categoryAllowlist: ['sports ball'],
           scoreThreshold: 0.16,

@@ -93,7 +93,7 @@ function App() {
       <header>
         <div className="container bar">
           <button className="brand" aria-label="ShotLab 首頁" onClick={() => navigate(false)}>
-            <img src="/shotlab.svg" alt="" />
+            <img src={import.meta.env.BASE_URL + 'shotlab.svg'} alt="" />
             ShotLab
           </button>
           <nav>

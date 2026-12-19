@@ -81,7 +81,7 @@ export function Illustration({ i }: { i: number }) {
 function Artwork() {
   return (
     <div className="art" aria-hidden="true">
-      <img src="/shot.png" alt="" />
+      <img src={import.meta.env.BASE_URL + 'shot.png'} alt="" />
       <svg viewBox="0 0 1774 887" fill="none">
         <g stroke="white" strokeWidth="3.5">
           <path d="M1070 859L1128 501L1441 514L1343 251" stroke="#ff702e" strokeWidth="5" />

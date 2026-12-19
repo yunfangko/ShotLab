@@ -28,7 +28,7 @@ if (
   throw Error('Missing offline assets')
 await writeFile(
   new URL('sw.js', root),
-  'const cacheName="shotlab-app-' +
+  'const assetVersion="' +
     digest.digest('hex').slice(0, 16) +
     '";const files=' +
     JSON.stringify(paths) +
