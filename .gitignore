@@ -1,0 +1,17 @@
+node_modules/
+dist/
+tmp/
+*.mp4
+*.webm
+*.mov
+*.log
+.env
+.env.*
+!.env.example
+*.m4v
+*.avi
+*.mkv
+*.mts
+*.m2ts
+ShotLab.json
+ShotLab.csv

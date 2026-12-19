@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShotLab ｜ 三種模式互動示意</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#171d26;font:15px/1.5 'Segoe UI','Microsoft JhengHei',sans-serif;--line:#e2e6ec;--muted:#566376;--accent:#ff6125}
+main,nav{width:min(1210px,94%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}nav,.row,.modes,.actions,.shots,.status,.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{height:72px}nav b{font:italic 900 27px 'Segoe UI';letter-spacing:-1px}nav span{color:#ab3e12;background:#ffede3;font-weight:bold;padding:4px 9px;border-radius:6px;font-size:13px}
+.row{justify-content:space-between;margin:26px 0 20px}h1,h2,p{margin:0}h1{font-size:29px}h2{font-size:19px}p,small,footer{color:var(--muted)}p{margin-top:5px;font-size:14px}
+button,input{font:inherit;color:inherit}button{border:1px solid var(--line);background:white;cursor:pointer;font-weight:600;border-radius:9px;padding:8px 14px}button:hover{background:#f1f3f6}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #f88653}.modes{margin-left:auto;gap:3px}.modes button{border:0}.modes button[aria-pressed=true],.actions button{background:#19212c;color:white}.actions input{width:68px;padding:7px;border-radius:8px;border:1px solid #cdd3dc;margin:0 5px}.actions button:hover{background:#334158}
+.layout{display:grid;grid-template-columns:2.12fr 1fr;gap:20px;align-items:start}article,aside{background:white;border-radius:17px;overflow:hidden;border:1px solid var(--line)}
+#court{display:block;width:100%}.ctrl{padding:12px 20px;background:#101925;color:white;flex-wrap:nowrap;gap:13px}.ctrl button{padding:0;min-width:30px;height:32px;color:white;background:none;border:0}.ctrl #play{border-radius:50%;background:var(--accent);color:#171c24;min-width:34px;height:34px}.ctrl input{width:100%;min-width:0;accent-color:var(--accent)}.ctrl output{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.shots{padding:17px 19px;gap:7px;max-height:145px;overflow:auto}.shots button{padding:7px 10px;font-variant-numeric:tabular-nums;font-size:14px}.shots button[aria-pressed=true]{background:#1b2634;color:white;border-color:#1b2634}.shots i{font-style:normal;margin-right:6px;font-weight:900}
+aside{padding:21px}.status{justify-content:space-between}.pill{background:#f0f3f6;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:bold}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0}.stats span{font-size:14px;color:var(--muted)}.stats b{display:block;font-size:29px;letter-spacing:-.02em}.stats em{font-style:normal;font-size:17px}
+.note{border-radius:9px;background:#eef6f5;color:#165f55;margin:16px 0;padding:12px 14px;line-height:1.65;font-size:14px}.warn{color:#984717;background:#fff3e5}.review{padding-top:16px;border-top:1px solid var(--line)}.review .status{margin-top:12px;gap:6px}.review button{flex:1;font-size:14px;padding:8px 3px}.review button[aria-pressed=true]{background:#202b39;color:white}
+footer{font-size:13px;margin:17px 0 26px;line-height:1.8}.hidden{display:none}.legend{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 20px 0;font-size:14px;flex-wrap:wrap}.legend b{font-size:16px}.legend span{color:#475467}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(4,1fr)}}@media(max-width:660px){nav{height:auto;padding:10px 0}.modes{width:100%}.modes button{flex:1;padding:8px 0;font-size:14px}.row{margin:15px 0}.actions{width:100%;justify-content:space-between}h1{font-size:24px}.stats{grid-template-columns:1fr 1fr}.ctrl{gap:4px;padding:10px}.ctrl output{font-size:11px}.layout{gap:12px}.shots{padding:12px}.legend{padding:10px 12px 0}.legend span{font-size:12px}}
+</style>
+<header><nav>
+<svg width="36" viewBox="0 0 48 44"><g transform="rotate(-28 27 22)"><circle cx="27" cy="22" r="19" fill="#ff6124"/><path d="M27 3v38M8 22h38M13 9q17 13 0 26M41 9q-17 13 0 26" stroke="#18191b" fill="none" stroke-width="2.4"/></g></svg>
+<b>ShotLab</b><span>合成資料示意</span>
+<div class="modes" id="modes"><button>動作分析</button><button>投籃弧線</button><button>綜合分析</button></div>
+</nav></header>
+<main>
+<div class="row"><div><h1 id="heading">投籃分析結果</h1><p id="sub"></p></div>
+<div class="actions"><label>模擬球數 <input type="number" min="1" max="100" value="10" id="count"> 球</label><button id="export">匯出弧線圖 ↓</button></div></div>
+<div class="layout"><article>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" id="court" role="img" aria-label="投籃側面示意圖" font-family="Segoe UI, Microsoft JhengHei, sans-serif">
+<defs>
+<radialGradient id="bg" cy=".7" r=".76"><stop stop-color="#324961"/><stop offset="1" stop-color="#101925"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#405266"/><stop offset="1" stop-color="#101925"/></linearGradient>
+<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse" y="30"><path d="M50 0H0V50" fill="none" stroke="#c4daef" opacity=".12"/></pattern>
+<pattern id="net" width="12" height="14" patternUnits="userSpaceOnUse"><path d="M0 7L6 0L12 7L6 14Z" stroke="#c0cfd6" fill="none" stroke-width="1.3"/></pattern>
+<radialGradient id="orange" cx=".35" cy=".25" r=".76"><stop stop-color="#ffc176"/><stop offset=".75" stop-color="#ff7129"/><stop offset="1" stop-color="#c54b11"/></radialGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0H900V520H0Z"/><path fill="url(#grid)" d="M0 0H900V450H0Z"/>
+<path fill="url(#floor)" d="M0 451H900V520H0Z"/>
+<path d="M0 451H900M0 466H900M0 489H900M140 451L-15 520M230 451L130 520M320 451L260 520M410 451L395 520M500 451L522 520M590 451L660 520M680 451L797 520M770 451L930 520M860 461H340C290 464 290 493 340 504H899M343 461V504" fill="none" stroke="#d7e4ef" opacity=".25"/>
+<g fill="#d6e0ed" font-size="17" font-weight="600"><text x="26" y="36" id="caption"></text><text x="874" y="36" text-anchor="end">ShotLab　/　模擬</text></g>
+<g id="hoop">
+<ellipse cx="802" cy="479" rx="72" ry="7" fill="#14202d"/><path d="M713 133H756L806 234V465" stroke="#6b7d8b" stroke-width="17" fill="none"/><path d="M714 164H742L807 269V474" stroke="#45566a" stroke-width="10" fill="none"/>
+<path d="M786 313H826V465L849 477H766L786 463Z" fill="#18232f" stroke="#617185" stroke-width="2"/>
+<path d="M790 314V454" stroke="#fa6b34" stroke-width="4"/><path d="M704 77H715V190H704Z" stroke="#e4eaed" stroke-width="3" fill="#7992a9"/><path d="M701 142V172" stroke="#fb702d" stroke-width="4"/>
+<path d="M652 175Q661 196 660 217H690Q689 196 698 175Z" fill="url(#net)" stroke="#a9baca"/><path d="M651 175H706" stroke="#ff6c33" stroke-width="5" stroke-linecap="round"/></g>
+<g id="form">
+<ellipse cx="149" cy="481" rx="68" ry="6" fill="#121d29" opacity=".85"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M132 382L133 426L121 469" fill="none" stroke="#a0634d" stroke-width="16"/><path d="M123 456L120 471" stroke="#c0c5cc" stroke-width="14"/>
+<path d="M113 467L126 469L135 474L144 476V480H111Z" fill="#95adbf"/><path d="M110 479H145" stroke="#fff" stroke-width="3"/>
+<path d="M148 387L165 425L159 467" stroke="#e49c74" stroke-width="18" fill="none"/><path d="M161 452L159 468" stroke="#e8eced" stroke-width="16"/>
+<path d="M151 466L163 465L171 473L184 475L186 480H149Z" fill="#ff6d2b"/><path d="M149 479H186M162 472H169" stroke="white" stroke-width="3"/>
+<path d="M136 318L151 291L202 242" stroke="#b57955" stroke-width="12" fill="none"/><path d="M201 244L207 233M202 243L215 234" stroke="#c17b57" stroke-width="4"/>
+<path d="M135 297L133 318L149 318L148 300" fill="#c97b53"/><path d="M130 278Q153 266 159 281L159 287L164 295L159 296Q160 310 145 306L131 299Z" fill="#e59a6c"/>
+<path d="M129 300Q117 285 126 275Q125 269 136 270Q148 263 161 274L159 281Q152 279 145 284L141 295L136 291L134 301Z" fill="#111c29"/><circle cx="156" cy="286" r="1.4" fill="#20283a"/>
+<path d="M119 375L155 373L171 412L146 419L141 402L139 418H115Z" fill="#132336" stroke="#516072"/><path d="M154 379L166 411L148 416" fill="none" stroke="#fd7834" stroke-width="3"/>
+<path d="M122 316L133 308Q146 323 152 310L161 318L154 376L119 380L123 341Z" fill="#ff702d" stroke="#ff9853" stroke-width="2"/><path d="M123 318Q136 338 120 379L133 376L137 349Z" fill="#cd4720"/><text x="137" y="359" fill="white" font-weight="900" font-size="22">7</text>
+<path d="M151 321L177 291L198 262" fill="none" stroke="#ecaa7a" stroke-width="14"/><path d="M198 263L210 263L219 259M198 262L206 257" fill="none" stroke="#efb283" stroke-width="5"/>
+<g id="skeleton"><path d="M159 465L165 425L142 379L151 321L177 291L198 262" stroke="#56e3e3" stroke-width="2.4" fill="none"/>
+<g fill="#133443" stroke="#84ffff" stroke-width="2.4"><circle cx="159" cy="465" r="4"/><circle cx="165" cy="425" r="4"/><circle cx="142" cy="379" r="4"/><circle cx="151" cy="321" r="4"/><circle cx="177" cy="291" r="4"/><circle cx="198" cy="262" r="4"/></g></g></g></g>
+<g id="curves"></g><g id="labels"></g>
+<g id="ball"><circle r="17" fill="#ff8c30" opacity=".2"/><circle r="12" fill="url(#orange)" stroke="#ffd194" stroke-width="1.3"/><path d="M-12 0H12M0 -12V12M-8 -9Q1 0 -8 9M8 -9Q-1 0 8 9" stroke="#512910" stroke-width="1.5" fill="none"/></g>
+</svg>
+<div class="ctrl" id="ctrl"><button id="play" aria-label="慢速播放或暫停">▶</button><button id="prev" aria-label="上一格">❮</button><input id="time" aria-label="球離手後時間" type="range" min="0" step="1"><button id="next" aria-label="下一格">❯</button><output id="clock"></output></div>
+<div class="legend"><b id="total"></b><span id="legend"></span></div>
+<div class="shots" id="shots"></div>
+</article>
+<aside><div class="status"><h2 id="name"></h2><span class="pill" id="state"></span></div>
+<div class="stats" id="stats"></div><div id="note" class="note"></div>
+<div class="review"><h2>人工覆核</h2><p>選擇結果，看看弧線顏色與統計如何更新。</p><div class="status" id="choices"><button>命中</button><button>未中</button><button>未知</button></div></div></aside></div>
+<footer>互動概念稿　／　球路由合成座標產生，姿勢為固定示意。所有操作只在本頁生效，重新整理即可重設。未讀取真人影片。</footer>
+</main>
+<script>
+// Synthetic examples evaluated with ShotLab trajectory() and crossing().
+const presets=[{"T":1.005,"D":462,"full":true,"metrics":[50.99483123600223,42.30200865633004,1.6419283197564893,1.005,7.303915378598366],"apex":0.5785722381973922,"verdict":"命中"},{"T":0.935,"D":411,"full":true,"metrics":[50.79284723535151,null,1.4798128524974103,null,6.953869383954534],"apex":0.5492674859768761,"verdict":"未中"},{"T":1.055,"D":465,"full":true,"metrics":[53.17170368169773,45.363550986356366,1.7656052897280363,1.0549999999999997,7.353092080427022],"apex":0.5999669188515442,"verdict":"命中"},{"T":0.97,"D":456,"full":true,"metrics":[49.637616874585845,40.28503814150325,1.559249158287961,0.9699999999999999,7.258936579835332],"apex":0.5638171127715249,"verdict":"命中"},{"T":1.02,"D":509,"full":true,"metrics":[48.989274848689774,null,1.6783469444162267,null,7.60468434260346],"apex":0.5849535288121365,"verdict":"未中"},{"T":0.89,"D":460,"full":true,"metrics":[45.218694129344236,34.277411092481906,1.3825072024152782,0.89,7.33747845476702],"apex":0.5309017970655946,"verdict":"命中"},{"T":1.042,"D":417,"full":true,"metrics":[55.536485514456594,null,1.7328232213702628,null,7.072011762836566],"apex":0.594371016687504,"verdict":"未中"},{"T":0.965,"D":467,"full":true,"metrics":[48.71020125320781,39.265510405418325,1.5477017643824516,0.9649999999999997,7.3338591717404515],"apex":0.5617254915941753,"verdict":"未知"},{"T":1.08,"D":460,"full":true,"metrics":[54.593157506772364,47.22094405287192,1.82987766801324,1.08,7.3514277037869],"apex":0.610789443878129,"verdict":"未知"},{"T":0.98,"D":462,"full":false,"metrics":[null,null,null,null,null],"apex":null,"verdict":"未知"}]
+const $=id=>document.getElementById(id)
+const results=['命中','未中','未知'],palette=['#40deba','#ff8050','#c2cbdb'],marks=['✓','×','?']
+const data=Array.from({length:100},(_,i)=>({...presets[i%10],id:i+1,result:[0,1,0,0,1,0,1,0,0,2][i%10]}))
+let mode=2,n=10,idx=0,frame=0,timer
+const pos=(s,t)=>[213+s.D*t/s.T,250-(75/s.T+490.5*s.T)*t+490.5*t*t]
+const max=s=>s.full?Math.ceil(s.T*60)+3:23
+const select=(id,i)=>[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶'}
+function seek(i){
+ const s=data[idx],m=max(s)
+ frame=Math.min(m,Math.max(i,0))
+ $('time').max=m;$('time').value=frame
+ $('clock').textContent=(frame/60).toFixed(3)+' s　·　¼×'
+ $('ball').setAttribute('transform','translate('+pos(s,frame/60).join(' ')+') rotate('+(-frame*9)+')')
+ $('prev').disabled=frame===0;$('next').disabled=frame===m
+ if(frame===m)stop()
+}
+function render(){
+ stop()
+ const s=data[idx],arr=data.slice(0,n),[a,b,h,t,v]=s.metrics
+ const [win,miss,unk]=results.map((_,i)=>arr.filter(p=>p.result===i).length)
+ const title=['動作分析','投籃弧線','綜合分析'][mode]
+ $('heading').textContent=title
+ $('sub').textContent=['出手姿勢　·　右手側面示意','同一投籃位置　·　依結果疊加球路','點選球號，同時查看姿勢與飛行軌跡'][mode]+(n>10?'　·　循環使用 10 組範例':'')
+ select('modes',mode);select('choices',s.result)
+ $('ctrl').classList.toggle('hidden',!mode);$('export').classList.toggle('hidden',!mode)
+ $('form').setAttribute('transform',mode?'':'translate(20 -410) scale(1.9)')
+ $('skeleton').style.display=mode===1?'none':''
+ $('hoop').style.display=mode?'':'none'
+ $('ball').style.display=mode?'':'none'
+ $('caption').textContent='第 '+s.id+' 球　/　'+(mode?'綠 ✓ 命中　 橘 × 未中　 灰 ? 未知':'出手姿勢示意')
+ $('total').textContent=n+' 球　·　'+(win+miss?'已確認命中率 '+(100*win/(win+miss)).toFixed(1)+'%':'尚未確認')
+ $('legend').textContent='命中 '+win+'　 未中 '+miss+'　 未知 '+unk
+ $('shots').innerHTML=arr.map((p,i)=>'<button aria-label="第 '+p.id+' 球，'+results[p.result]+'" aria-pressed="'+(i===idx)+'"><i style="color:'+(i===idx?palette:['#00765c','#bb4315','#697484'])[p.result]+'">'+marks[p.result]+'</i>'+String(p.id).padStart(2,'0')+'</button>').join('')
+ $('curves').innerHTML=mode?[...arr.filter(p=>p!==s),s].map(p=>{
+   const pts=Array.from({length:max(p)+1},(_,i)=>pos(p,i/60).map(x=>x.toFixed(2)).join(',')).join(' ')
+   return '<polyline data-i="'+(p.id-1)+'" fill="none" stroke="'+palette[p.result]+'" stroke-width="'+(p===s?4:2.5)+'" opacity="'+(p===s?1:.5)+'" stroke-dasharray="'+(p.full?'none':'6 6')+'" points="'+pts+'" style="cursor:pointer"><title>第 '+p.id+' 球 · '+results[p.result]+'</title></polyline>'
+ }).join(''):''
+ const label=(x,y,str,c='#e6f0f7',size=20)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-weight="600" font-size="'+size+'">'+str+'</text>'
+ let labels=''
+ if(!mode){
+   labels='<path d="M356 143H490M290 310H490M334 398H490" fill="none" stroke="#8cf1ec" stroke-dasharray="5 5"/>'+label(508,150,'肘關節　175°')+label(508,317,'髖關節　145°')+label(508,405,'膝關節　145°')
+ }else if(s.full){
+   const [x,y]=pos(s,s.apex)
+   labels='<path d="M213 250H'+x+'V'+y+'" stroke="#b4c0cf" stroke-dasharray="5 6" fill="none"/>'+label(291,234,a.toFixed(1)+'°','#ffd3a4',23)+label(x+14,203,'↑ '+h.toFixed(2)+' m','#d1edea')+label(581,175,b==null?'':b.toFixed(1)+'°','#ffd3a4')
+ }else labels=label(413,122,'追蹤中斷','#ffe4b2')
+ if(mode===2)labels+=label(35,365,'肘 175°','#92f4eb',17)+label(35,434,'膝 145°','#92f4eb',17)
+ if(mode)labels+=label(380,411,'第 '+s.id+' 球　'+results[s.result],palette[s.result],22)
+ $('labels').innerHTML=labels
+ $('state').textContent=results[s.result]
+ $('name').textContent='第 '+String(s.id).padStart(2,'0')+' 球'
+ const metric=(k,z,u,d=1)=>'<span>'+k+'<b>'+(z==null?'—':z.toFixed(d)+'<em>'+u+'</em>')+'</b></span>'
+ $('stats').innerHTML=mode?metric('出手仰角',a,'°')+metric('下降入框角',b,'°')+metric('最高點升幅',h,' m',2)+metric('至框面耗時',t,' s',3)+metric('出手速度',v,' m/s',2)+(mode===2?metric('出手時肘角',175,'°',0):metric('追蹤影格',max(s)+1,' 格',0)):['肘關節','膝關節','肩關節','髖關節'].map((k,i)=>metric(k,[175,145,148,145][i],'°',0)).join('')
+ $('note').className='note'+(mode&&b==null?' warn':'')
+ $('note').textContent=!mode?'示意圖固定在離手當格。可在看不到籃框的情況下單獨檢視動作。':(!s.full?'球在最高點前離開追蹤範圍。只畫出可見段，手動補登結果後仍保留缺失數據。':b==null?'軌跡偏離框心，保留出手角度及升幅，省略入框數據。':'球路涵蓋出手、最高點與下降過框。')+' 過框判定候選為「'+s.verdict+'」。'
+ seek(mode&&s.full?Math.round(s.apex*60):mode?max(s):0)
+}
+for(const id of ['modes','choices','shots'])$(id).onclick=e=>{
+ const i=[...$(id).children].indexOf(e.target.closest('button'));if(i<0)return
+ if(id==='modes')mode=i;else if(id==='shots')idx=i;else data[idx].result=i
+ render()
+}
+$('curves').onclick=e=>{if(e.target.dataset.i!=null){idx=+e.target.dataset.i;render()}}
+$('count').onchange=e=>{n=Math.min(100,Math.max(1,Math.round(+e.target.value)||1));e.target.value=n;idx=Math.min(idx,n-1);render()}
+$('time').oninput=e=>{stop();seek(+e.target.value)}
+$('prev').onclick=()=>{stop();seek(frame-1)}
+$('next').onclick=()=>{stop();seek(frame+1)}
+$('play').onclick=()=>{if(timer)return stop();if(frame===max(data[idx]))seek(0);$('play').textContent='Ⅱ';timer=setInterval(()=>seek(frame+1),1000/15)}
+$('export').onclick=()=>{
+ const svg=$('court').cloneNode(true)
+ svg.setAttribute('width','1350');svg.setAttribute('height','780')
+ svg.querySelector('#caption').textContent=n+' 球　/　'+$('legend').textContent+'　·　綠 ✓　橘 ×　灰 ?'
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}))
+ const link=document.createElement('a');link.href=url;link.download='ShotLab-demo-'+n+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+render()
+</script></html>

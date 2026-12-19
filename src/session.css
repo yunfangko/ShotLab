@@ -1,0 +1,714 @@
+.analysisModes,
+.shotNumbers,
+.stamps,
+.arcValues,
+.batchCount label,
+.stamps span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.analysisModes {
+  margin: 0 0 16px;
+  background: #e8ecf1;
+  width: fit-content;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 3px;
+}
+.analysisModes button {
+  font-size: 15px;
+  min-height: 38px;
+  padding: 6px 20px;
+  color: #525e6d;
+  border-radius: 9px;
+}
+.analysisModes button[aria-pressed='true'] {
+  background: white;
+  color: #141c28;
+  box-shadow: 0 1px 4px #16234018;
+}
+.analysisModes button[aria-pressed='true']:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.batchCount {
+  padding-bottom: 15px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.batchCount label {
+  font-weight: 700;
+}
+.batchCount input {
+  width: 74px;
+}
+.batchSetup p {
+  margin-bottom: 12px;
+}
+.stamps {
+  flex-wrap: wrap;
+  max-height: 145px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.stamps span,
+.shotNumbers button {
+  background: #f1f4f7;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.stamps button,
+.shotNumbers button {
+  padding: 7px 11px;
+}
+.stamps button + button {
+  color: #a43512;
+  font-size: 18px;
+  padding: 3px 10px;
+}
+.shotNumbers button[aria-pressed='true'] {
+  background: #1a2735;
+  color: #fff;
+}
+.shotNumbers i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.sessionBar {
+  padding: 15px 19px;
+  margin-bottom: 10px;
+}
+.workspace.joined {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.arcDrawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.arcBoard {
+  min-width: 0;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.player > .arcBoard {
+  padding: 18px;
+  margin: 0;
+}
+.arcTop,
+.arcActions {
+  gap: 12px;
+  font-size: 14px;
+}
+.arcTop {
+  margin-bottom: 14px;
+}
+.arcTop select {
+  width: auto;
+  min-height: 34px;
+  padding: 5px 9px;
+  margin-left: auto;
+}
+.arcTop label {
+  gap: 6px;
+}
+.arcActions {
+  margin-top: 12px;
+}
+.arcActions svg {
+  width: 16px;
+}
+.arcValues {
+  margin: 15px 0 8px;
+  background: #f6f8fb;
+  padding: 14px 10px;
+  border-radius: 10px;
+}
+.arcValues span {
+  flex: 1;
+  text-align: center;
+  color: #5b6675;
+  font-size: 13px;
+}
+.arcValues span + span {
+  border-left: 1px solid var(--border);
+}
+.arcValues b {
+  display: block;
+  color: #182433;
+  font-size: 21px;
+  margin-top: 4px;
+}
+.arcBoard .fine {
+  margin-top: 9px;
+}
+.joined aside {
+  min-width: 0;
+  padding: 18px;
+}
+.joined .transport {
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .workspace.joined {
+    grid-template-columns: 100%;
+  }
+  .joined .graph {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .analysisModes {
+    width: 100%;
+  }
+  .analysisModes button {
+    flex: 1;
+    padding: 4px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .arcTop {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .arcTop h3 {
+    font-size: 16px;
+  }
+  .joined aside,
+  .player > .arcBoard {
+    padding: 12px;
+  }
+  .arcValues b {
+    font-size: 17px;
+  }
+  .batchCount {
+    flex-wrap: wrap;
+  }
+  .arcActions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .arcActions small {
+    font-size: 12px;
+  }
+}
+.groupResults {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.groupResults summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #28384b;
+}
+.groupResults table {
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  border-collapse: collapse;
+}
+.groupResults th,
+.groupResults td {
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.sessionBar .fine {
+  margin-top: 10px;
+}
+.sessionBar .shotNumbers button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.stepHelp,
+.shotSteps,
+.coachTip {
+  margin: 15px 0;
+  background: #f4f6f9;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.shotSteps .link,
+.coach .link {
+  font-size: 13px;
+}
+.stepTrack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.stepTrack button {
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid var(--border);
+}
+.stepTrack button[aria-current='step'] {
+  background: #fff0e8;
+  border-color: #fa7745;
+  color: #a83810;
+}
+.stepTrack small {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.coach {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.coachTip {
+  background: #fff5ec;
+  color: #603115;
+}
+.coachTip h3 {
+  display: flex;
+  align-items: center;
+  color: #a23c0f;
+  font-size: 14px;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.coachTip b {
+  font-size: 16px;
+}
+.coachTip p {
+  font-size: 14px;
+  margin: 4px 0 10px;
+}
+.coachTip .link {
+  color: #973a14;
+}
+.coach dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.coach dl div {
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+.coach dt,
+.coach details {
+  font-size: 14px;
+  color: var(--muted);
+}
+.coach dd {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 3px 0 0;
+}
+.coach details {
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.coach summary {
+  font-weight: 650;
+  cursor: pointer;
+  color: #263345;
+}
+.coach details a {
+  display: block;
+  color: #2365a2;
+}
+.coach details p,
+.coach .pushCalc button,
+.coach details label {
+  margin-top: 10px;
+}
+.coach details label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.coach details input {
+  width: 140px;
+}
+.coach .pushCalc {
+  background: #f4f6f9;
+  padding: 12px;
+  border-radius: 10px;
+}
+.transport select[aria-label='畫線樣式'] {
+  width: auto;
+}
+@media (max-width: 560px) {
+  .stepTrack {
+    gap: 4px;
+  }
+  .stepTrack button {
+    font-size: 12px;
+  }
+  .stepTrack small {
+    font-size: 11px;
+  }
+  .shotSteps {
+    padding: 10px;
+  }
+  .sessionBar {
+    padding: 12px;
+  }
+  .sessionBar .shotNumbers button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+}
+.reviewRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.reviewRow .segments {
+  width: 250px;
+}
+.reviewRow b {
+  font-size: 14px;
+}
+@media (max-width: 660px) {
+  .reviewRow {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 7px;
+  }
+  .reviewRow b {
+    text-align: center;
+  }
+  .reviewRow .segments {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .reviewRow > button {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 5px 10px;
+  }
+}
+.swipeRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.shotNumbersRow {
+  margin-top: 8px;
+}
+.swipeTrack {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+  padding: 5px 0;
+}
+.swipeTrack button {
+  flex: none;
+}
+.swipeTrack button:focus-visible {
+  outline-offset: -3px;
+}
+.swipeRow .slide {
+  flex: 0 0 30px;
+  height: 36px;
+  color: #33465c;
+}
+.slide:disabled {
+  opacity: 0.25;
+}
+.insightTabsRow {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #f6f7f9;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.editor .insightTabs button {
+  color: var(--muted);
+  padding: 9px 13px 8px;
+  font-size: 15px;
+  border-radius: 7px;
+  border: 0;
+}
+.editor .insightTabs button[aria-pressed='true'] {
+  background: #1d2938;
+  color: white;
+}
+.scanBox,
+.goalInput,
+.autoNotice {
+  padding: 15px;
+  background: #f2f6fa;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.scanBox p,
+.goalPanel p,
+.goalInput label {
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.goalInput {
+  margin-top: 16px;
+}
+.goalInput textarea {
+  font: inherit;
+  resize: vertical;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin: 7px 0;
+}
+.goalInput .row {
+  gap: 6px;
+}
+.goalChip {
+  white-space: normal;
+  text-align: left;
+  font-size: 13px;
+  background: #fff;
+  color: #37475a;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.goalChip[aria-pressed='true'] {
+  border-color: #ff8b58;
+  background: #fff4ec;
+  color: #953c0c;
+}
+.goalInput .link {
+  margin-top: 10px;
+}
+.goalPanel input[type='range'] {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.goalPanel label {
+  font-size: 14px;
+  display: block;
+  margin: 12px 0;
+}
+.goalPanel .outline {
+  margin-top: 12px;
+}
+.targetReadout {
+  background: #eaf6f4;
+  color: #125c50;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+}
+.targetReadout b {
+  font-size: 24px;
+}
+.traceKey b:first-child {
+  color: #b5420b;
+}
+.traceKey b:last-child {
+  color: #00747e;
+}
+.goalShots,
+.angleTrace {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.traceDirections {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #18293b;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  padding: 6px;
+  color: #fff;
+}
+.traceDirections svg {
+  width: 42%;
+  height: 82px;
+}
+.traceDirections small {
+  display: block;
+  color: #c0cedc;
+  margin-top: 4px;
+}
+.tracePlot {
+  position: relative;
+  margin: 8px 0;
+}
+.tracePlot svg {
+  width: 100%;
+  display: block;
+}
+.goalPanel .tracePlot input[type='range'] {
+  position: absolute;
+  inset: 0 auto 0 calc(11.25% - 8px);
+  width: calc(85.625% + 16px);
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.tracePlot:focus-within {
+  outline: 2px solid var(--orange);
+  border-radius: 6px;
+}
+.traceStops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.traceStops button {
+  flex-direction: column;
+  gap: 4px;
+  background: #f4f6f9;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.traceStops b {
+  font-size: 16px;
+}
+.goalShots button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.goalShots button span:last-child {
+  text-align: right;
+}
+.traceStops button[aria-pressed='true'],
+.goalShots button[aria-pressed='true'] {
+  background: #fff1e9;
+  color: #a63d0c;
+}
+.reasoning {
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.reasoning li {
+  margin-bottom: 6px;
+}
+.editor .coach {
+  margin-top: 0;
+  border-top: 0;
+}
+.editor .coach .coachTip {
+  margin-top: 0;
+}
+.pushCalc select {
+  min-width: 0;
+  max-width: 70%;
+}
+.editor .autoNotice {
+  background: #fff3e9;
+  font-size: 14px;
+}
+/* Let the video size the player and keep the skeleton fitted to that same frame. */
+.editor .media video {
+  max-height: 80vh;
+  max-height: 80svh;
+}
+.editor .media canvas {
+  max-height: none;
+}
+.handPanel {
+  font-size: 14px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.handDetail {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 12px;
+  gap: 14px;
+  color: #fff;
+  background: #162536;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.handDetail svg {
+  width: 52%;
+  height: 140px;
+}
+.handDetail strong {
+  display: block;
+  font-size: 27px;
+}
+.handDetail small {
+  color: #bdd4e2;
+}
+.handPanel .fine {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.handSamples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.handSamples button {
+  flex-direction: column;
+  border: 1px solid var(--border);
+  padding: 10px 0;
+  border-radius: 9px;
+  gap: 2px;
+}
+.handSamples button[aria-pressed='true'] {
+  background: #fff2ea;
+  border-color: #ff8752;
+  color: #a63d0b;
+}
+.handSamples b {
+  font-size: 18px;
+}
+.handBaseline {
+  background: #edf6f5;
+  color: #125c50;
+  padding: 14px;
+  border-radius: 10px;
+}
+.multiView .outline {
+  padding: 6px 10px;
+  min-height: 34px;
+}
+@media (max-width: 900px) {
+  .editor .insightTabs button {
+    font-size: 14px;
+    padding: 9px 11px;
+  }
+}
